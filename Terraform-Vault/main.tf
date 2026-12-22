@@ -16,7 +16,7 @@ provider "vault" {
   }
 }
 
-data "vault_kv_secret_v2" "example" {
+data "vault_kv_secret_v2" "secret" {
   mount = "secret" // change it according to your mount
   name  = "test-secret" // change it according to your secret
 }
@@ -27,6 +27,6 @@ resource "aws_instance" "my_instance" {
 
   tags = {
     Name = "test"
-    Secret = data.vault_kv_secret_v2.example.data["foo"]
+    Secret = data.vault_kv_secret_v2.secret.data["foo"]
   }
 }
